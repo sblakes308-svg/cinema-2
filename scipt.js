@@ -1,220 +1,187 @@
-// Movie Data
-const movieDatabase = {
-    heist: {
-        'Ocean\'s Eleven': {
-            description: 'A master heist in Las Vegas',
-            videoUrl: 'https://www.youtube.com/embed/xlVIrDL2ZdQ?autoplay=1'
-        },
-        'Money Heist': {
-            description: 'The greatest bank robbery ever planned',
-            videoUrl: 'https://www.youtube.com/embed/eHR9Bvqg8ME?autoplay=1'
-        },
-        'Italian Job': {
-            description: 'Gold heist in Turin',
-            videoUrl: 'https://www.youtube.com/embed/5nNW6nFRSXo?autoplay=1'
-        },
-        'Heat': {
-            description: 'High-stakes diamond theft',
-            videoUrl: 'https://www.youtube.com/embed/0w8YiH8tGE4?autoplay=1'
-        },
-        'Inception': {
-            description: 'Heist within dreams',
-            videoUrl: 'https://www.youtube.com/embed/YoHD_XwIlP0?autoplay=1'
-        },
-        'Now You See Me': {
-            description: 'Magicians pull off the ultimate heist',
-            videoUrl: 'https://www.youtube.com/embed/pLgSHxHDIVo?autoplay=1'
-        },
-        'Inside Man': {
-            description: 'Brilliant bank robbery',
-            videoUrl: 'https://www.youtube.com/embed/J40DxPAh39M?autoplay=1'
-        }
-    },
-    comedy: {
-        'The Office': {
-            description: 'Hilarious office antics',
-            videoUrl: 'https://www.youtube.com/embed/4_lHV9V_qY8?autoplay=1'
-        },
-        'Friends': {
-            description: 'Six friends in NYC',
-            videoUrl: 'https://www.youtube.com/embed/_lWdV_e1gO8?autoplay=1'
-        },
-        'Brooklyn Nine-Nine': {
-            description: 'Cops and comedy',
-            videoUrl: 'https://www.youtube.com/embed/p-_FfGvgPIg?autoplay=1'
-        },
-        'Schitt\'s Creek': {
-            description: 'Rich family loses everything',
-            videoUrl: 'https://www.youtube.com/embed/jEHb7yNJgho?autoplay=1'
-        },
-        'Parks and Recreation': {
-            description: 'Building a better city',
-            videoUrl: 'https://www.youtube.com/embed/TnzFRV1LwIo?autoplay=1'
-        },
-        'The Good Place': {
-            description: 'Philosophical comedy',
-            videoUrl: 'https://www.youtube.com/embed/X2EWE0uK0rw?autoplay=1'
-        },
-        'It\'s Always Sunny': {
-            description: 'Gang chaos and laughter',
-            videoUrl: 'https://www.youtube.com/embed/qAskF1M0fKs?autoplay=1'
-        }
-    }
-};
-
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
-    // Add some dynamic news updates
-    addNewsUpdate('🎥 New Release Alert', 'Ocean\'s Eleven remastered now available!');
+    // Show home page by default
+    showPage('home');
 });
 
-// Show specific section
-function showSection(sectionId) {
-    // Hide all sections
-    const sections = document.querySelectorAll('.section');
-    sections.forEach(section => section.classList.remove('active'));
+// Show specific page
+function showPage(pageId) {
+    // Hide all pages
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
     
-    // Show selected section
-    const selectedSection = document.getElementById(sectionId);
-    if (selectedSection) {
-        selectedSection.classList.add('active');
-        document.getElementById('backBtn').style.display = 'block';
+    // Show selected page
+    const selectedPage = document.getElementById(pageId);
+    if (selectedPage) {
+        selectedPage.classList.add('active');
+        
+        // Show/hide back button
+        const backBtn = document.getElementById('backBtn');
+        if (pageId === 'home') {
+            backBtn.style.display = 'none';
+        } else {
+            backBtn.style.display = 'block';
+        }
+        
         window.scrollTo(0, 0);
     }
 }
 
-// Go back to home
-function goHome() {
-    const sections = document.querySelectorAll('.section');
-    sections.forEach(section => section.classList.remove('active'));
-    document.getElementById('home').classList.add('active');
-    document.getElementById('backBtn').style.display = 'none';
-    window.scrollTo(0, 0);
-}
-
-// Play movie
-function playMovie(movieTitle, category) {
-    const movieData = movieDatabase[category][movieTitle];
+// Submit application form
+function submitApplication(event) {
+    event.preventDefault();
     
-    if (movieData) {
-        // Update player
-        document.getElementById('playerTitle').textContent = 'Now Playing: ' + movieTitle;
-        document.getElementById('movieInfo').textContent = movieData.description;
-        
-        // Create iframe for YouTube video
-        const playerDiv = document.querySelector('.video-player');
-        playerDiv.innerHTML = `
-            <iframe width="100%" height="600" src="${movieData.videoUrl}" 
-                    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-            </iframe>
-            <div class="player-info">
-                <p id="movieInfo">${movieData.description}</p>
-            </div>
-        `;
-        
-        // Show player section
-        const sections = document.querySelectorAll('.section');
-        sections.forEach(section => section.classList.remove('active'));
-        document.getElementById('playerSection').classList.add('active');
-        document.getElementById('backBtn').style.display = 'block';
-        window.scrollTo(0, 0);
+    const form = document.getElementById('applicationForm');
+    const formData = new FormData(form);
+    
+    // Get form values
+    const firstName = form.querySelector('input[placeholder="Enter your first name"]').value;
+    const lastName = form.querySelector('input[placeholder="Enter your last name"]').value;
+    const email = form.querySelector('input[type="email"]').value;
+    
+    // Validate form
+    if (!firstName || !lastName || !email) {
+        alert('Please fill all required fields');
+        return;
     }
+    
+    // Show success message
+    alert(`Thank you ${firstName}! Your application has been submitted successfully.\n\nWe will review your application and contact you at ${email} within 5 business days.`);
+    
+    // Reset form
+    form.reset();
+    
+    // Show home page
+    showPage('home');
 }
 
-// Live Chat Functions
-function sendMessage() {
-    const chatInput = document.getElementById('chatInput');
-    const messageText = chatInput.value.trim();
+// Handle student login
+function handleLogin(event) {
+    event.preventDefault();
     
-    if (messageText === '') return;
+    const studentId = document.getElementById('studentId').value;
+    const password = document.getElementById('password').value;
     
-    const chatMessages = document.getElementById('chatMessages');
+    // Validate login
+    if (!studentId || !password) {
+        alert('Please enter Student ID and Password');
+        return;
+    }
     
-    // Add user message
-    const userMessage = document.createElement('div');
-    userMessage.className = 'message user-message';
-    userMessage.innerHTML = `<strong>You:</strong> ${messageText}`;
-    chatMessages.appendChild(userMessage);
+    // Simple validation (in real app, would check against server)
+    if (studentId.length < 5) {
+        alert('Invalid Student ID format');
+        return;
+    }
     
-    // Clear input
-    chatInput.value = '';
+    // Show success message
+    alert(`Welcome back, Student ${studentId}!\n\nYou have successfully logged in.\n\nYou can now access your grades, attendance, and other features.`);
     
-    // Auto scroll to bottom
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    // Reset form
+    document.getElementById('loginForm').reset();
     
-    // Simulate bot reply
-    setTimeout(() => {
-        const botMessage = document.createElement('div');
-        botMessage.className = 'message bot-message';
-        const replies = [
-            'Great choice! 🎬',
-            'That\'s a classic! 👍',
-            'Love that movie! ❤️',
-            'Awesome taste in films! 🍿',
-            'Thanks for watching with us! 📺',
-            'More people should watch this! ⭐'
-        ];
-        const randomReply = replies[Math.floor(Math.random() * replies.length)];
-        botMessage.innerHTML = `<strong>Cinema Bot:</strong> ${randomReply}`;
-        chatMessages.appendChild(botMessage);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }, 500);
+    // Simulate portal dashboard view
+    alert('Redirecting to your dashboard...\n\n📊 Dashboard\n📚 My Courses\n📝 Assignments\n👤 Profile\n💬 Messages\n⚙️ Settings');
 }
 
-// Allow Enter key to send message
+// Submit contact form
+function submitContact(event) {
+    event.preventDefault();
+    
+    const form = document.getElementById('contactForm');
+    const inputs = form.querySelectorAll('input, textarea');
+    
+    let message = 'Message Details:\n';
+    inputs.forEach((input, index) => {
+        if (index === 0) message += `Name: ${input.value}\n`;
+        if (index === 1) message += `Email: ${input.value}\n`;
+        if (index === 2) message += `Subject: ${input.value}\n`;
+        if (index === 3) message += `Message: ${input.value}\n`;
+    });
+    
+    alert(`Thank you for contacting us!\n\n${message}\n\nWe will get back to you soon.`);
+    
+    form.reset();
+}
+
+// Smooth navigation
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const pageId = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+        showPage(pageId);
+    });
+});
+
+// Add dynamic year to footer
 document.addEventListener('DOMContentLoaded', function() {
-    const chatInput = document.getElementById('chatInput');
-    if (chatInput) {
-        chatInput.addEventListener('keypress', function(event) {
-            if (event.key === 'Enter') {
-                sendMessage();
+    const footerText = document.querySelector('.footer p');
+    if (footerText) {
+        const year = new Date().getFullYear();
+        footerText.textContent = `© ${year} Elite Academy. All rights reserved.`;
+    }
+});
+
+// Simple form validation on input
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('input, textarea');
+    inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+            // Validate email
+            if (this.type === 'email' && this.value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(this.value)) {
+                    this.style.borderColor = '#ff6b6b';
+                } else {
+                    this.style.borderColor = '#ddd';
+                }
+            }
+            
+            // Validate phone
+            if (this.type === 'tel' && this.value) {
+                const phoneRegex = /^[0-9+\s\-\(\)]+$/;
+                if (!phoneRegex.test(this.value)) {
+                    this.style.borderColor = '#ff6b6b';
+                } else {
+                    this.style.borderColor = '#ddd';
+                }
             }
         });
-    }
+    });
 });
 
-// Live News Updates
+// Admin functions for demonstrations
 function addNewsUpdate(title, content) {
     const newsFeed = document.getElementById('newsFeed');
+    if (!newsFeed) return;
+    
     const newsItem = document.createElement('div');
     newsItem.className = 'news-item';
-    const currentTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     newsItem.innerHTML = `
         <h4>${title}</h4>
         <p>${content}</p>
         <small>Just now</small>
     `;
-    // Insert at the top
     newsFeed.insertBefore(newsItem, newsFeed.firstChild);
     
-    // Keep only last 10 news items
-    while (newsFeed.children.length > 10) {
+    // Keep only last 6 news items
+    while (newsFeed.children.length > 6) {
         newsFeed.removeChild(newsFeed.lastChild);
     }
 }
 
-// Simulate live updates
+// Simulate news updates every 30 seconds
 setInterval(() => {
-    const updates = [
-        { title: '🎬 New Content Alert', content: 'Fresh episodes available now!' },
-        { title: '⭐ Top Rated', content: 'Check out trending shows this week' },
-        { title: '🎉 Special Event', content: 'Weekend movie marathon starts Friday' },
-        { title: '📢 Announcement', content: 'New features coming soon!' },
-        { title: '🏆 Fan Favorite', content: 'Most watched this month' }
-    ];
-    
-    // Randomly add updates (one every 10-30 seconds)
     if (Math.random() > 0.7) {
+        const updates = [
+            { title: '📣 Announcement', content: 'New computer lab inauguration next week!' },
+            { title: '🏆 Achievement', content: 'Our debate team won the national championship!' },
+            { title: '📅 Event', content: 'Annual school picnic scheduled for next month' },
+            { title: '⭐ Recognition', content: 'Three students received national scholarships' },
+            { title: '🎓 Update', content: 'New advanced placement courses added this semester' }
+        ];
+        
         const randomUpdate = updates[Math.floor(Math.random() * updates.length)];
         addNewsUpdate(randomUpdate.title, randomUpdate.content);
     }
-}, 5000);
-
-// Mobile menu toggle (for responsive design)
-function toggleMobileMenu() {
-    const navLinks = document.querySelector('.nav-links');
-    if (navLinks) {
-        navLinks.classList.toggle('active');
-    }
-}
+}, 10000);

@@ -3,201 +3,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cinema Hub - Movies & Series</title>
+    <title>Elite Academy - School Application Portal</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">🎬 Cinema Hub</div>
+            <div class="logo">🎓 Elite Academy</div>
             <div class="nav-links">
-                <a href="#" onclick="goHome()">Home</a>
-                <a href="#heist">Heist Series</a>
-                <a href="#comedy">Comedy</a>
+                <a href="#" onclick="showPage('home')">Home</a>
+                <a href="#" onclick="showPage('programs')">Programs</a>
+                <a href="#" onclick="showPage('apply')">Apply Now</a>
+                <a href="#" onclick="showPage('portal')">Student Portal</a>
+                <a href="#" onclick="showPage('news')">News & Events</a>
+                <a href="#" onclick="showPage('contact')">Contact</a>
             </div>
         </div>
     </nav>
 
     <!-- Back Button -->
-    <button class="back-btn" id="backBtn" onclick="goHome()" style="display: none;">← Back to Home</button>
+    <button class="back-btn" id="backBtn" onclick="showPage('home')" style="display: none;">← Back</button>
 
-    <!-- Home Section -->
-    <div id="home" class="section active">
-        <header class="hero">
-            <h1>Welcome to Cinema Hub</h1>
-            <p>Stream the best heist series and comedy shows</p>
-        </header>
-
-        <!-- Categories -->
-        <div class="categories">
-            <div class="category-card" onclick="showSection('heist')">
-                <div class="category-icon">💰</div>
-                <h2>Heist Series</h2>
-                <p>Thrilling heist movies and series</p>
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Elite Academy</h1>
+                <p>Excellence in Education Since 1995</p>
+                <button class="btn-primary" onclick="showPage('apply')">Apply Now</button>
             </div>
-            <div class="category-card" onclick="showSection('comedy')">
-                <div class="category-icon">😂</div>
-                <h2>Comedy</h2>
-                <p>Laugh out loud comedy shows</p>
+        </div>
+
+        <section class="info-section">
+            <div class="info-card">
+                <h3>📚 Quality Education</h3>
+                <p>World-class curriculum with experienced educators</p>
+            </div>
+            <div class="info-card">
+                <h3>🏆 Excellence</h3>
+                <p>95% of students admitted to top universities</p>
+            </div>
+            <div class="info-card">
+                <h3>👥 Community</h3>
+                <p>Strong student community and support system</p>
+            </div>
+            <div class="info-card">
+                <h3>🔬 Facilities</h3>
+                <p>State-of-the-art laboratories and sports complex</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- PROGRAMS PAGE -->
+    <div id="programs" class="page">
+        <h1>Our Programs</h1>
+        <div class="programs-grid">
+            <div class="program-card">
+                <h2>🎯 Science Stream</h2>
+                <p>Physics, Chemistry, Biology, Mathematics</p>
+                <ul>
+                    <li>Advanced lab facilities</li>
+                    <li>Expert faculty</li>
+                    <li>Research opportunities</li>
+                </ul>
+                <p class="duration">Duration: 2 Years</p>
+            </div>
+
+            <div class="program-card">
+                <h2>📖 Commerce Stream</h2>
+                <p>Accounting, Economics, Business Studies</p>
+                <ul>
+                    <li>Practical case studies</li>
+                    <li>Industry connections</li>
+                    <li>Internship programs</li>
+                </ul>
+                <p class="duration">Duration: 2 Years</p>
+            </div>
+
+            <div class="program-card">
+                <h2>✍️ Humanities Stream</h2>
+                <p>History, Geography, Economics, Language</p>
+                <ul>
+                    <li>Cultural programs</li>
+                    <li>Debate competitions</li>
+                    <li>Research projects</li>
+                </ul>
+                <p class="duration">Duration: 2 Years</p>
+            </div>
+
+            <div class="program-card">
+                <h2>🎨 Arts & Crafts</h2>
+                <p>Fine Arts, Graphic Design, Animation</p>
+                <ul>
+                    <li>Creative studios</li>
+                    <li>Portfolio development</li>
+                    <li>Exhibition opportunities</li>
+                </ul>
+                <p class="duration">Duration: 2 Years</p>
+            </div>
+
+            <div class="program-card">
+                <h2>⚽ Sports Program</h2>
+                <p>Cricket, Football, Basketball, Badminton</p>
+                <ul>
+                    <li>Professional coaches</li>
+                    <li>National competitions</li>
+                    <li>Fitness training</li>
+                </ul>
+                <p class="duration">Duration: 2 Years</p>
+            </div>
+
+            <div class="program-card">
+                <h2>💻 IT & Coding</h2>
+                <p>Programming, Web Development, AI/ML</p>
+                <ul>
+                    <li>Industry-standard tools</li>
+                    <li>Internship placement</li>
+                    <li>Tech certifications</li>
+                </ul>
+                <p class="duration">Duration: 2 Years</p>
             </div>
         </div>
     </div>
 
-    <!-- Heist Section -->
-    <div id="heist" class="section">
-        <h1>Heist Series</h1>
-        <div class="movies-grid">
-            <div class="movie-card" onclick="playMovie('Ocean\'s Eleven', 'heist')">
-                <div class="movie-poster">🎥</div>
-                <h3>Ocean's Eleven</h3>
-                <p>A master heist in Las Vegas</p>
+    <!-- APPLICATION FORM PAGE -->
+    <div id="apply" class="page">
+        <h1>Application Form</h1>
+        <div class="form-container">
+            <form id="applicationForm" onsubmit="submitApplication(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" required placeholder="Enter your first name">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" required placeholder="Enter your last name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" required placeholder="+1 (555) 000-0000">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select required>
+                            <option>Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Current School *</label>
+                        <input type="text" required placeholder="Name of your current school">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Current Grade *</label>
+                        <select required>
+                            <option>Select Grade</option>
+                            <option>9th Grade</option>
+                            <option>10th Grade</option>
+                            <option>11th Grade</option>
+                            <option>12th Grade</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Desired Stream *</label>
+                        <select required>
+                            <option>Select Stream</option>
+                            <option>Science</option>
+                            <option>Commerce</option>
+                            <option>Humanities</option>
+                            <option>Arts & Crafts</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Address *</label>
+                        <input type="text" required placeholder="Full address">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" required placeholder="City">
+                    </div>
+                    <div class="form-group">
+                        <label>State *</label>
+                        <input type="text" required placeholder="State">
+                    </div>
+                    <div class="form-group">
+                        <label>Zip Code *</label>
+                        <input type="text" required placeholder="Zip Code">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Parent/Guardian Email *</label>
+                        <input type="email" required placeholder="parent.email@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Parent/Guardian Phone *</label>
+                        <input type="tel" required placeholder="+1 (555) 000-0000">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Why do you want to join Elite Academy? *</label>
+                        <textarea required placeholder="Tell us about your interest..." rows="5"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Academic Achievements *</label>
+                        <textarea required placeholder="Mention your academic achievements, awards, etc..." rows="4"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>
+                            <input type="checkbox" required>
+                            I agree to the terms and conditions
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- STUDENT PORTAL PAGE -->
+    <div id="portal" class="page">
+        <h1>Student Portal Login</h1>
+        <div class="portal-container">
+            <div class="login-section">
+                <h2>Existing Students</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Student ID *</label>
+                        <input type="text" id="studentId" required placeholder="Enter your student ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" id="password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </form>
             </div>
-            <div class="movie-card" onclick="playMovie('Money Heist', 'heist')">
-                <div class="movie-poster">🏦</div>
-                <h3>Money Heist</h3>
-                <p>The greatest bank robbery</p>
-            </div>
-            <div class="movie-card" onclick="playMovie('Italian Job', 'heist')">
-                <div class="movie-poster">🚗</div>
-                <h3>Italian Job</h3>
-                <p>Gold heist in Turin</p>
-            </div>
-            <div class="movie-card" onclick="playMovie('Heat', 'heist')">
-                <div class="movie-poster">💎</div>
-                <h3>Heat</h3>
-                <p>High-stakes diamond theft</p>
-            </div>
-            <div class="movie-card" onclick="playMovie('Inception', 'heist')">
-                <div class="movie-poster">🌀</div>
-                <h3>Inception</h3>
-                <p>Heist within dreams</p>
-            </div>
-            <div class="movie-card" onclick="playMovie('Now You See Me', 'heist')">
-                <div class="movie-poster">✨</div>
-                <h3>Now You See Me</h3>
-                <p>Magicians pull off the heist</p>
-            </div>
-            <div class="movie-card" onclick="playMovie('Inside Man', 'heist')">
-                <div class="movie-poster">🏢</div>
-                <h3>Inside Man</h3>
-                <p>Brilliant bank robbery</p>
+
+            <div class="portal-features">
+                <h3>Portal Features</h3>
+                <ul>
+                    <li>✓ View Grades & Marks</li>
+                    <li>✓ Check Attendance</li>
+                    <li>✓ Assignment Submission</li>
+                    <li>✓ Class Schedule</li>
+                    <li>✓ Library Access</li>
+                    <li>✓ Fee Payment</li>
+                    <li>✓ Download Certificates</li>
+                    <li>✓ Message Teachers</li>
+                </ul>
             </div>
         </div>
     </div>
 
-    <!-- Comedy Section -->
-    <div id="comedy" class="section">
-        <h1>Comedy Series</h1>
-        <div class="movies-grid">
-            <div class="movie-card" onclick="playMovie('The Office', 'comedy')">
-                <div class="movie-poster">📺</div>
-                <h3>The Office</h3>
-                <p>Hilarious office antics</p>
+    <!-- NEWS & EVENTS PAGE -->
+    <div id="news" class="page">
+        <h1>News & Events</h1>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-date">29 Jan 2026</div>
+                <h3>🏆 Science Fair 2026</h3>
+                <p>Students showcase innovative science projects. Winners to be announced on Feb 5th.</p>
             </div>
-            <div class="movie-card" onclick="playMovie('Friends', 'comedy')">
-                <div class="movie-poster">👫</div>
-                <h3>Friends</h3>
-                <p>Six friends in NYC</p>
+
+            <div class="news-card">
+                <div class="news-date">25 Jan 2026</div>
+                <h3>🎓 Admissions Open</h3>
+                <p>Applications for all streams are now open. Last date: March 31st, 2026</p>
             </div>
-            <div class="movie-card" onclick="playMovie('Brooklyn Nine-Nine', 'comedy')">
-                <div class="movie-poster">👮</div>
-                <h3>Brooklyn Nine-Nine</h3>
-                <p>Cops and comedy</p>
+
+            <div class="news-card">
+                <div class="news-date">20 Jan 2026</div>
+                <h3>📚 New Library Wing</h3>
+                <p>State-of-the-art library wing inaugurated with 50,000+ books</p>
             </div>
-            <div class="movie-card" onclick="playMovie('Schitt\'s Creek', 'comedy')">
-                <div class="movie-poster">🏰</div>
-                <h3>Schitt's Creek</h3>
-                <p>Rich family loses everything</p>
+
+            <div class="news-card">
+                <div class="news-date">15 Jan 2026</div>
+                <h3>⚽ Sports Day</h3>
+                <p>Annual sports day celebration. All students and parents welcome!</p>
             </div>
-            <div class="movie-card" onclick="playMovie('Parks and Recreation', 'comedy')">
-                <div class="movie-poster">🌳</div>
-                <h3>Parks and Recreation</h3>
-                <p>Building a better city</p>
+
+            <div class="news-card">
+                <div class="news-date">10 Jan 2026</div>
+                <h3>🌟 Merit Scholarship</h3>
+                <p>Merit-based scholarships available for top-scoring students</p>
             </div>
-            <div class="movie-card" onclick="playMovie('The Good Place', 'comedy')">
-                <div class="movie-poster">😇</div>
-                <h3>The Good Place</h3>
-                <p>Philosophical comedy</p>
-            </div>
-            <div class="movie-card" onclick="playMovie('It\'s Always Sunny', 'comedy')">
-                <div class="movie-poster">☀️</div>
-                <h3>It's Always Sunny</h3>
-                <p>Gang chaos and laughter</p>
+
+            <div class="news-card">
+                <div class="news-date">05 Jan 2026</div>
+                <h3>🎨 Art Exhibition</h3>
+                <p>Student artwork displayed at city art gallery. Opening ceremony on Jan 28th</p>
             </div>
         </div>
     </div>
 
-    <!-- Player Section -->
-    <div id="playerSection" class="section">
-        <div class="player-container">
-            <div class="player-header">
-                <h2 id="playerTitle">Now Playing</h2>
-            </div>
-            <div class="video-player">
-                <video id="moviePlayer" controls>
-                    <source src="" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <div class="player-info">
-                    <p id="movieInfo"></p>
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <h1>Contact Us</h1>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📍 Address</h3>
+                    <p>123 Education Lane<br>Academic City, AC 12345<br>Country</p>
                 </div>
+
+                <div class="contact-item">
+                    <h3>📞 Phone</h3>
+                    <p>Main: +1 (555) 123-4567<br>Admissions: +1 (555) 123-4568<br>Support: +1 (555) 123-4569</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <p>admissions@eliteacademy.edu<br>support@eliteacademy.edu<br>info@eliteacademy.edu</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>🕐 Working Hours</h3>
+                    <p>Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 2:00 PM<br>Sunday: Closed</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Send us a Message</h3>
+                <form id="contactForm" onsubmit="submitContact(event)">
+                    <div class="form-group">
+                        <input type="text" required placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" required placeholder="Your Email">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" required placeholder="Subject">
+                    </div>
+                    <div class="form-group">
+                        <textarea required placeholder="Your Message" rows="5"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
             </div>
         </div>
     </div>
 
-    <!-- Main Container for Home and Sections -->
-    <div class="main-content">
-        <!-- Live Chat Section -->
-        <div class="live-chat">
-            <div class="chat-header">
-                <h3>💬 Live Chat</h3>
-                <span class="live-badge">● LIVE</span>
-            </div>
-            <div class="chat-messages" id="chatMessages">
-                <div class="message bot-message">
-                    <strong>Admin:</strong> Welcome to Cinema Hub Live Chat!
-                </div>
-                <div class="message bot-message">
-                    <strong>Admin:</strong> Enjoying the movies? Share your thoughts!
-                </div>
-            </div>
-            <div class="chat-input-container">
-                <input type="text" id="chatInput" placeholder="Type a message..." class="chat-input">
-                <button onclick="sendMessage()" class="send-btn">Send</button>
-            </div>
-        </div>
-
-        <!-- Live News Section -->
-        <div class="live-news">
-            <div class="news-header">
-                <h3>📰 Live News & Updates</h3>
-                <span class="live-badge">● LIVE</span>
-            </div>
-            <div class="news-feed" id="newsFeed">
-                <div class="news-item">
-                    <h4>🎬 New Release Alert</h4>
-                    <p>Ocean's Eleven remastered now available in 4K!</p>
-                    <small>Just now</small>
-                </div>
-                <div class="news-item">
-                    <h4>🏆 Coming Soon</h4>
-                    <p>Money Heist Season 5 finale premieres this weekend</p>
-                    <small>2 hours ago</small>
-                </div>
-                <div class="news-item">
-                    <h4>⭐ Top Watched</h4>
-                    <p>The Office breaks viewing records with 50 million hours watched</p>
-                    <small>4 hours ago</small>
-                </div>
-                <div class="news-item">
-                    <h4>🎉 Event Announcement</h4>
-                    <p>Comedy marathon starts Friday! 48 hours of non-stop laughs</p>
-                    <small>6 hours ago</small>
-                </div>
-            </div>
-        </div>
-    </div>
+    <footer class="footer">
+        <p>&copy; 2026 Elite Academy. All rights reserved.</p>
+    </footer>
 
     <script src="scipt.js"></script>
 </body>
