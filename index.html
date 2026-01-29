@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MovieVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎬 MovieVerse</h1>
+    <p>Choose your vibe. Watch the trailer first.</p>
+</header>
+
+<!-- Category Buttons -->
+<div class="categories">
+    <button onclick="showCategory('love')">❤️ Love</button>
+    <button onclick="showCategory('action')">🔥 Action</button>
+    <button onclick="showCategory('heist')">💰 Heist</button>
+    <button onclick="showCategory('comedy')">😂 Comedy</button>
+</div>
+
+<!-- Trailer Section -->
+<section class="trailer">
+    <h2>Movie Trailer</h2>
+    <video id="trailerVideo" controls>
+        <source src="trailers/default.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+</section>
+
+<!-- Trending Movies -->
+<section class="movies">
+    <h2 id="categoryTitle">Trending Movies</h2>
+
+    <div class="movie-list" id="movieList">
+        <!-- Movies will load here -->
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
