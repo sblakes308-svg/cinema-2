@@ -2,42 +2,203 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>MovieVerse</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Hub - Movies & Series</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎬 Cinema Hub</div>
+            <div class="nav-links">
+                <a href="#" onclick="goHome()">Home</a>
+                <a href="#heist">Heist Series</a>
+                <a href="#comedy">Comedy</a>
+            </div>
+        </div>
+    </nav>
 
-<header>
-    <h1>🎬 MovieVerse</h1>
-    <p>Choose your vibe. Watch the trailer first.</p>
-</header>
+    <!-- Back Button -->
+    <button class="back-btn" id="backBtn" onclick="goHome()" style="display: none;">← Back to Home</button>
 
-<!-- Category Buttons -->
-<div class="categories">
-    <button onclick="showCategory('love')">❤️ Love</button>
-    <button onclick="showCategory('action')">🔥 Action</button>
-    <button onclick="showCategory('heist')">💰 Heist</button>
-    <button onclick="showCategory('comedy')">😂 Comedy</button>
-</div>
+    <!-- Home Section -->
+    <div id="home" class="section active">
+        <header class="hero">
+            <h1>Welcome to Cinema Hub</h1>
+            <p>Stream the best heist series and comedy shows</p>
+        </header>
 
-<!-- Trailer Section -->
-<section class="trailer">
-    <h2>Movie Trailer</h2>
-    <video id="trailerVideo" controls>
-        <source src="trailers/default.mp4" type="video/mp4">
-        Your browser does not support video.
-    </video>
-</section>
-
-<!-- Trending Movies -->
-<section class="movies">
-    <h2 id="categoryTitle">Trending Movies</h2>
-
-    <div class="movie-list" id="movieList">
-        <!-- Movies will load here -->
+        <!-- Categories -->
+        <div class="categories">
+            <div class="category-card" onclick="showSection('heist')">
+                <div class="category-icon">💰</div>
+                <h2>Heist Series</h2>
+                <p>Thrilling heist movies and series</p>
+            </div>
+            <div class="category-card" onclick="showSection('comedy')">
+                <div class="category-icon">😂</div>
+                <h2>Comedy</h2>
+                <p>Laugh out loud comedy shows</p>
+            </div>
+        </div>
     </div>
-</section>
 
-<script src="script.js"></script>
+    <!-- Heist Section -->
+    <div id="heist" class="section">
+        <h1>Heist Series</h1>
+        <div class="movies-grid">
+            <div class="movie-card" onclick="playMovie('Ocean\'s Eleven', 'heist')">
+                <div class="movie-poster">🎥</div>
+                <h3>Ocean's Eleven</h3>
+                <p>A master heist in Las Vegas</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('Money Heist', 'heist')">
+                <div class="movie-poster">🏦</div>
+                <h3>Money Heist</h3>
+                <p>The greatest bank robbery</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('Italian Job', 'heist')">
+                <div class="movie-poster">🚗</div>
+                <h3>Italian Job</h3>
+                <p>Gold heist in Turin</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('Heat', 'heist')">
+                <div class="movie-poster">💎</div>
+                <h3>Heat</h3>
+                <p>High-stakes diamond theft</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('Inception', 'heist')">
+                <div class="movie-poster">🌀</div>
+                <h3>Inception</h3>
+                <p>Heist within dreams</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('Now You See Me', 'heist')">
+                <div class="movie-poster">✨</div>
+                <h3>Now You See Me</h3>
+                <p>Magicians pull off the heist</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('Inside Man', 'heist')">
+                <div class="movie-poster">🏢</div>
+                <h3>Inside Man</h3>
+                <p>Brilliant bank robbery</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comedy Section -->
+    <div id="comedy" class="section">
+        <h1>Comedy Series</h1>
+        <div class="movies-grid">
+            <div class="movie-card" onclick="playMovie('The Office', 'comedy')">
+                <div class="movie-poster">📺</div>
+                <h3>The Office</h3>
+                <p>Hilarious office antics</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('Friends', 'comedy')">
+                <div class="movie-poster">👫</div>
+                <h3>Friends</h3>
+                <p>Six friends in NYC</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('Brooklyn Nine-Nine', 'comedy')">
+                <div class="movie-poster">👮</div>
+                <h3>Brooklyn Nine-Nine</h3>
+                <p>Cops and comedy</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('Schitt\'s Creek', 'comedy')">
+                <div class="movie-poster">🏰</div>
+                <h3>Schitt's Creek</h3>
+                <p>Rich family loses everything</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('Parks and Recreation', 'comedy')">
+                <div class="movie-poster">🌳</div>
+                <h3>Parks and Recreation</h3>
+                <p>Building a better city</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('The Good Place', 'comedy')">
+                <div class="movie-poster">😇</div>
+                <h3>The Good Place</h3>
+                <p>Philosophical comedy</p>
+            </div>
+            <div class="movie-card" onclick="playMovie('It\'s Always Sunny', 'comedy')">
+                <div class="movie-poster">☀️</div>
+                <h3>It's Always Sunny</h3>
+                <p>Gang chaos and laughter</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Player Section -->
+    <div id="playerSection" class="section">
+        <div class="player-container">
+            <div class="player-header">
+                <h2 id="playerTitle">Now Playing</h2>
+            </div>
+            <div class="video-player">
+                <video id="moviePlayer" controls>
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="player-info">
+                    <p id="movieInfo"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container for Home and Sections -->
+    <div class="main-content">
+        <!-- Live Chat Section -->
+        <div class="live-chat">
+            <div class="chat-header">
+                <h3>💬 Live Chat</h3>
+                <span class="live-badge">● LIVE</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <strong>Admin:</strong> Welcome to Cinema Hub Live Chat!
+                </div>
+                <div class="message bot-message">
+                    <strong>Admin:</strong> Enjoying the movies? Share your thoughts!
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Type a message..." class="chat-input">
+                <button onclick="sendMessage()" class="send-btn">Send</button>
+            </div>
+        </div>
+
+        <!-- Live News Section -->
+        <div class="live-news">
+            <div class="news-header">
+                <h3>📰 Live News & Updates</h3>
+                <span class="live-badge">● LIVE</span>
+            </div>
+            <div class="news-feed" id="newsFeed">
+                <div class="news-item">
+                    <h4>🎬 New Release Alert</h4>
+                    <p>Ocean's Eleven remastered now available in 4K!</p>
+                    <small>Just now</small>
+                </div>
+                <div class="news-item">
+                    <h4>🏆 Coming Soon</h4>
+                    <p>Money Heist Season 5 finale premieres this weekend</p>
+                    <small>2 hours ago</small>
+                </div>
+                <div class="news-item">
+                    <h4>⭐ Top Watched</h4>
+                    <p>The Office breaks viewing records with 50 million hours watched</p>
+                    <small>4 hours ago</small>
+                </div>
+                <div class="news-item">
+                    <h4>🎉 Event Announcement</h4>
+                    <p>Comedy marathon starts Friday! 48 hours of non-stop laughs</p>
+                    <small>6 hours ago</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scipt.js"></script>
 </body>
 </html>
